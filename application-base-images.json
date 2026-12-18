@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Detect AIPCC application base images. Consumers opt in by branch, package and version range.",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["build-args/*.conf", "build-args.*/*.conf"],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*BASE_IMAGE[ \\t]*=[ \\t]*[\"']?(?<depName>quay\\.io/aipcc/base-images/(?:cpu|cuda-[\\d.]+-el[\\d.]+|rocm-[\\d.]+-el[\\d.]+|gaudi|neuron|spyre|tpu)):(?<currentValue>\\d+\\.\\d+\\.\\d+-\\d+)[\"']?[ \\t]*(?:#|\\r?\\n|$)"
+      ],
+      "datasourceTemplate": "docker",
+      "depTypeTemplate": "application-base-image",
+      "versioningTemplate": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-(?<build>\\d+)$"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["build-args/*.conf"],
+      "matchStrings": [
+        "(?:^|\\n)[ \\t]*APP_BASE_IMAGE[ \\t]*=[ \\t]*[\"']?(?<depName>registry\\.redhat\\.io/rhel9-\\d+-els/rhel):(?<currentValue>9\\.\\d+-\\d+)[\"']?[ \\t]*(?:#|\\r?\\n|$)"
+      ],
+      "datasourceTemplate": "docker",
+      "depTypeTemplate": "application-base-image",
+      "versioningTemplate": "redhat"
+    }
+  ],
+  "packageRules": [
+    {
+      "matchDepTypes": ["application-base-image"],
+      "matchDatasources": ["docker"],
+      "enabled": false,
+      "groupName": null,
+      "groupSlug": null,
+      "automerge": false,
+      "automergeType": "pr",
+      "platformAutomerge": false,
+      "ignoreTests": false,
+      "stopUpdatingLabel": "renovate/hold",
+      "pinDigests": false
+    }
+  ]
+}

@@ -11,6 +11,7 @@ renovate-config/
 ├── base-branches.json
 ├── package-rules.json
 ├── base-images.json                     # Base image update detection
+├── application-base-images.json         # Opt-in build-args base image updates
 ├── pypi-packages.json                   # Python package updates from packages.redhat.com
 ├── konflux.json                         # Tool-specific preset
 ├── gitlab-approvals.json                # GitLab approval rules compatibility
@@ -92,6 +93,44 @@ RHAIIS repositories extend default + RHAIIS preset:
   ]
 }
 ```
+
+### Application base images (AIPCC pilot)
+
+Extend `application-base-images` after existing presets. It detects legacy AIPCC
+`BASE_IMAGE` pins in `build-args/*.conf` and `build-args.*/*.conf`, and RHEL 9 ELS
+`APP_BASE_IMAGE` pins in `build-args/*.conf`. It does not select branches or enable
+updates on its own. Remove overlapping custom managers before onboarding.
+
+Keep your existing branch list. Add a rule **after** any file-based grouping
+rules to opt in each supported branch and image family. For example, for a
+repository already targeting `3.5`:
+
+```json
+{
+  "extends": [
+    "github>opendatahub-io/renovate-config",
+    "github>opendatahub-io/renovate-config//application-base-images"
+  ],
+  "baseBranchPatterns": ["3.5"],
+  "packageRules": [
+    {
+      "matchDepTypes": ["application-base-image"],
+      "matchBaseBranches": ["3.5"],
+      "matchPackageNames": ["quay.io/aipcc/base-images/**"],
+      "allowedVersions": "/^3\\.5\\.\\d+-\\d+$/",
+      "enabled": true,
+      "groupName": null,
+      "groupSlug": null,
+      "automerge": false
+    }
+  ]
+}
+```
+
+Set `automerge` to `true` only after verifying the required builds and merge
+permissions. Set it back to `false` for a freeze. The `renovate/hold` label
+pauses normal branch updates; explicit rebase or dashboard requests can
+override it. Do not rely on the label alone for a freeze.
 
 ### **Repository Consuming Channel-Aware Base Images**
 Repositories that use channel-aware AIPCC base images (with torch version in the image name, e.g. `cuda12.9-torch2.11-el9.8:<timestamp>`) extend the base-images preset to get automated update detection. The preset detects image references in CI variables and Dockerfile/Containerfile `ARG` lines, and uses timestamp-based versioning.
