@@ -96,8 +96,9 @@ RHAIIS repositories extend default + RHAIIS preset:
 
 ### Application base images (AIPCC pilot)
 
-Extend `application-base-images` after existing presets. It detects legacy AIPCC
-`BASE_IMAGE` pins in `build-args/*.conf` and `build-args.*/*.conf`, and RHEL 9 ELS
+Extend `application-base-images` after existing presets. It detects `BASE_IMAGE` pins under
+`quay.io/aipcc/base-images/<image>:X.Y.Z-<build>` in `build-args/*.conf` and
+`build-args.*/*.conf`, without an accelerator list. It also detects RHEL 9 ELS
 `APP_BASE_IMAGE` pins in `build-args/*.conf`. It does not select branches or enable
 updates on its own. Remove overlapping custom managers before onboarding.
 

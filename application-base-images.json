@@ -6,7 +6,7 @@
       "customType": "regex",
       "managerFilePatterns": ["build-args/*.conf", "build-args.*/*.conf"],
       "matchStrings": [
-        "(?:^|\\n)[ \\t]*BASE_IMAGE[ \\t]*=[ \\t]*[\"']?(?<depName>quay\\.io/aipcc/base-images/(?:cpu|cuda-[\\d.]+-el[\\d.]+|rocm-[\\d.]+-el[\\d.]+|gaudi|neuron|spyre|tpu)):(?<currentValue>\\d+\\.\\d+\\.\\d+-\\d+)[\"']?[ \\t]*(?:#|\\r?\\n|$)"
+        "(?m)^[ \\t]*BASE_IMAGE[ \\t]*=[ \\t]*[\"']?(?<depName>quay\\.io/aipcc/base-images/[a-z0-9]+(?:(?:[._]|__|-+)[a-z0-9]+)*):(?<currentValue>\\d+\\.\\d+\\.\\d+-\\d+)[\"']?[ \\t]*(?:#|\\r?$)"
       ],
       "datasourceTemplate": "docker",
       "depTypeTemplate": "application-base-image",
@@ -16,7 +16,7 @@
       "customType": "regex",
       "managerFilePatterns": ["build-args/*.conf"],
       "matchStrings": [
-        "(?:^|\\n)[ \\t]*APP_BASE_IMAGE[ \\t]*=[ \\t]*[\"']?(?<depName>registry\\.redhat\\.io/rhel9-\\d+-els/rhel):(?<currentValue>9\\.\\d+-\\d+)[\"']?[ \\t]*(?:#|\\r?\\n|$)"
+        "(?m)^[ \\t]*APP_BASE_IMAGE[ \\t]*=[ \\t]*[\"']?(?<depName>registry\\.redhat\\.io/rhel9-\\d+-els/rhel):(?<currentValue>9\\.\\d+-\\d+)[\"']?[ \\t]*(?:#|\\r?$)"
       ],
       "datasourceTemplate": "docker",
       "depTypeTemplate": "application-base-image",
