@@ -60,7 +60,8 @@ def verify(base, head, family, stream):
     if not re.fullmatch(r'[0-9]+\.[0-9]+', stream):
         raise ValueError('expected a major.minor stream')
     git('merge-base', '--is-ancestor', base, head)
-    raw = git('diff-tree', '-r', '--raw', '--no-abbrev', '--no-renames', '-z', base, head)
+    raw = git('diff-tree', '-r', '--raw', '--no-abbrev', '--no-renames',
+              '--ignore-submodules=none', '-z', base, head, '--')
     fields = raw.split(b'\0')
     changes = set()
     for i in range(0, len(fields) - 1, 2):

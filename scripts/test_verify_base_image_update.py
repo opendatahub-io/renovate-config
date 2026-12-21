@@ -32,9 +32,11 @@ class TestBaseImages(unittest.TestCase):
         record = b':100644 100644 old new M\0build-args/cpu.conf\0'
         second = record.replace(b'cpu', b'model-opt')
         args = ('1' * 40, '2' * 40, 'aipcc', '3.5')
-        with patch('verify_base_image_update.git', side_effect=[b'', record + second, PIN, NEXT, PIN, NEXT]):
+        with patch('verify_base_image_update.git', side_effect=[b'', record + second, PIN, NEXT, PIN, NEXT]) as git:
             self.assertEqual(verify(*args), 2)
+            self.assertIn('--ignore-submodules=none', git.call_args_list[1].args)
         for responses in ([b'', b''], [b'', record.replace(b'100644', b'120000')],
+                          [b'', record + second.replace(b'100644', b'160000'), PIN, NEXT],
                           [b'', record + second, PIN, NEXT, PIN.replace(b'future', b'other'),
                            NEXT.replace(b'future', b'other')]):
             with patch('verify_base_image_update.git', side_effect=responses), self.assertRaises(ValueError):
