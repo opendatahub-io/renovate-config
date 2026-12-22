@@ -34,7 +34,6 @@
       "automergeType": "pr",
       "platformAutomerge": false,
       "ignoreTests": false,
-      "stopUpdatingLabel": "renovate/hold",
       "pinDigests": false
     }
   ]

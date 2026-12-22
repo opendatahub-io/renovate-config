@@ -129,9 +129,8 @@ repository already targeting `3.5`:
 ```
 
 Set `automerge` to `true` only after verifying the required builds and merge
-permissions. Set it back to `false` for a freeze. The `renovate/hold` label
-pauses normal branch updates; explicit rebase or dashboard requests can
-override it. Do not rely on the label alone for a freeze.
+permissions. The preset uses Renovate-managed merging by default. Only enable
+`platformAutomerge` in a consumer if the platform enforces all required builds.
 
 ### **Repository Consuming Channel-Aware Base Images**
 Repositories that use channel-aware AIPCC base images (with torch version in the image name, e.g. `cuda12.9-torch2.11-el9.8:<timestamp>`) extend the base-images preset to get automated update detection. The preset detects image references in CI variables and Dockerfile/Containerfile `ARG` lines, and uses timestamp-based versioning.
